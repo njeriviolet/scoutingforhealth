@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recipient Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background-color: #ffffffcc;
+      padding: 30px;
+      border-radius: 15px;
+      width: 75%;
+      max-width: 600px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    h2 { text-align: center; color: #d6336c; }
+    input, select, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+    button { background-color: #d6336c; color: white; border: none; cursor: pointer; transition: 0.3s; }
+    button:hover { background-color: #a82044; }
+  </style>
+</head>
+<body>
+
+<h2>Recipient Information</h2>
+
+<form method="POST" action="/recipient-form/">
+  {% csrf_token %}
+  <label>Hospital Name:</label>
+  <input type="text" name="hospital" required>
+
+  <label>Number of Blood Units Needed:</label>
+  <input type="number" name="units" required>
+
+  <label>Urgency Level:</label>
+  <select name="urgency" required>
+    <option value="">Select</option>
+    <option>Normal</option>
+    <option>Urgent</option>
+    <option>Emergency</option>
+  </select>
+
+  <label>City:</label>
+  <input type="text" name="city" required>
+
+  <button type="submit">Submit Request</button>
+</form>
+
+</body>
+</html>

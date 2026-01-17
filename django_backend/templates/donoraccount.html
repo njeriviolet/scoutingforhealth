@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donor Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #89f7fe, #66a6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background-color: #ffffffcc;
+      padding: 30px;
+      border-radius: 15px;
+      width: 75%;
+      max-width: 600px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    h2 { text-align: center; color: #0077b6; }
+    input, select, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+    button { background-color: #0077b6; color: white; border: none; cursor: pointer; transition: 0.3s; }
+    button:hover { background-color: #005f8a; }
+  </style>
+</head>
+<body>
+
+<h2 class="donorinfo">Donor Information</h2>
+
+<form method="POST" action="/donor-form/">
+  {% csrf_token %}
+  <label>Last Blood Donation Date:</label>
+  <input type="date" name="lastDonation" required>
+
+  <label>Are you available to donate?</label>
+  <select name="availability" required>
+    <option value="">Select</option>
+    <option>Yes</option>
+    <option>No</option>
+  </select>
+
+  <label>City:</label>
+  <input type="text" name="city" required>
+
+  <button type="submit">Submit Donor Form</button>
+</form>
+
+</body>
+</html>

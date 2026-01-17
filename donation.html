@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donation Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background-color: #ffffffcc;
+      width: 75%;
+      max-width: 500px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    h2 { text-align: center; color: #d6336c; margin-bottom: 20px; }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #d6336c;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover { background-color: #a82044; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>User Registration</h2>
+  <form method="POST" action="/donation-form/">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+
+    <select name="blood" required>
+      <option value="">Select Blood Group</option>
+      <option>A+</option>
+      <option>O+</option>
+    </select>
+
+    <select name="role" required>
+      <option value="">Donate or Receive</option>
+      <option value="donor">Donate Blood</option>
+      <option value="recipient">Receive Blood</option>
+    </select>
+
+    <button type="submit">Continue</button>
+  </form>
+</div>
+
+</body>
+</html>
+
